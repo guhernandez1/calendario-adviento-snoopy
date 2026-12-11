@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #ECE8E1;
+    background-image: radial-gradient(rgba(94, 11, 11, 0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #1A1717;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .sticker-btn {
+    @apply inline-flex items-center justify-center gap-2 font-body font-extrabold border-2 border-burgundy rounded-xl shadow-sticker-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sticker active:translate-y-0.5 active:shadow-none;
+  }
+
+  .sticker-img {
+    filter: drop-shadow(0px 2px 4px rgba(26, 23, 23, 0.18));
+  }
+}
+
+/* Shake animation for locked days */
+@keyframes sticker-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  15% { transform: translateX(-6px) rotate(-1.5deg); }
+  30% { transform: translateX(6px) rotate(1.5deg); }
+  45% { transform: translateX(-5px) rotate(-1deg); }
+  60% { transform: translateX(5px) rotate(1deg); }
+  75% { transform: translateX(-3px) rotate(-0.5deg); }
+  90% { transform: translateX(3px) rotate(0.5deg); }
+}
+
+.animate-shake {
+  animation: sticker-shake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Gentle float for hero Snoopy */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float {
+  animation: gentle-float 3.8s ease-in-out infinite;
+}
+
+/* Snowfall animation */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(105vh) translateX(28px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -10vh;
+  pointer-events: none;
+  z-index: 5;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* 3D flip card for Memotest */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes modal-pop {
+  0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes easter-spin-jump {
+  0% { transform: scale(0.7) rotate(0deg) translateY(0); }
+  35% { transform: scale(1.2) rotate(360deg) translateY(-16px); }
+  65% { transform: scale(1.08) rotate(720deg) translateY(-6px); }
+  85% { transform: scale(1.03) rotate(720deg) translateY(-10px); }
+  100% { transform: scale(1) rotate(720deg) translateY(0); }
+}
+
+.animate-easter-spin {
+  animation: easter-spin-jump 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
