@@ -104,13 +104,16 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 18,
-    title: '¡Medias navideñas haciendo match!',
-    badgeLabel: 'Regalito',
+    title: '¡Sorpresa Especial de Snoopy!',
+    badgeLabel: 'Día Especial',
     type: 'clue-gift',
+    isSpecial: true,
     stickerAsset: STICKERS.santaBolsa,
-    voucherLabel: 'PISTA: Algo suave, navideño y para usar haciendo match juntos...',
-    message:
-      'Aunque en diciembre haga calor, unas buenas medias navideñas para usar haciendo match los dos nunca fallan. ¡Hoy se estrenan!',
+    voucherLabel: 'Jo Jo Joooooooo',
+    message: `Hoy se cumple un mes de tu cumpleaños,
+por eso hoy el regalo es extraordinario.
+Sin cosas digitales es el regalito,
+creo que alguien ya pasó por tu arbolito.`,
   },
   {
     day: 19,

@@ -6,10 +6,15 @@ import { HeaderBanner } from '../components/HeaderBanner';
 import { DayCard } from '../components/DayCard';
 import { DayModal } from '../components/DayModal';
 import { EasterEggModal } from '../components/EasterEggModal';
+import { TreeEasterEggModal } from '../components/TreeEasterEggModal';
+import { SleepingSnoopyEasterEgg } from '../components/SleepingSnoopyEasterEgg';
+import { SnowTriggerButton } from '../components/SnowTriggerButton';
 import { LockedToast } from '../components/LockedToast';
 import { Snowfall } from '../components/Snowfall';
 
 const STORAGE_KEY = 'snoopy-advent-opened-days-2026';
+const TREE_EGG_STORAGE_KEY = 'snoopy-advent-tree-easter-egg-2026';
+const TREE_DRAG_THRESHOLD = 180;
 
 function loadOpenedDays(preview: boolean): number[] {
   if (preview) return [];
@@ -32,6 +37,10 @@ export const HomeCalendar: React.FC = () => {
   const [shakingDay, setShakingDay] = useState<number | null>(null);
   const [lockedToastDay, setLockedToastDay] = useState<number | null>(null);
   const [easterEggDay, setEasterEggDay] = useState<number | null>(null);
+  const [treeEggOpen, setTreeEggOpen] = useState(false);
+  const [treeOffset, setTreeOffset] = useState({ x: 0, y: 0 });
+  const [isDraggingTree, setIsDraggingTree] = useState(false);
+  const treeStartRef = useRef<{ x: number; y: number } | null>(null);
   const lockedClicksRef = useRef<Record<number, number>>({});
   const toastTimerRef = useRef<number | null>(null);
 
@@ -120,8 +129,63 @@ export const HomeCalendar: React.FC = () => {
     setSelectedDay(item);
   };
 
+  const handleTreePointerDown = (e: React.PointerEvent<HTMLSpanElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    treeStartRef.current = { x: e.clientX, y: e.clientY };
+    setIsDraggingTree(true);
+  };
+
+  const handleTreePointerMove = (e: React.PointerEvent<HTMLSpanElement>) => {
+    if (!isDraggingTree || !treeStartRef.current) return;
+    const dx = e.clientX - treeStartRef.current.x;
+    const dy = e.clientY - treeStartRef.current.y;
+    const dist = Math.hypot(dx, dy);
+
+    // Pequeña vibración de resistencia entre 60px y 180px
+    if (dist > 60 && dist < TREE_DRAG_THRESHOLD) {
+      const jitterX = Math.sin(dist * 0.7) * 3.5;
+      const jitterY = Math.cos(dist * 0.7) * 3.5;
+      setTreeOffset({ x: dx + jitterX, y: dy + jitterY });
+    } else {
+      setTreeOffset({ x: dx, y: dy });
+    }
+  };
+
+  const handleTreePointerUp = (e: React.PointerEvent<HTMLSpanElement>) => {
+    if (!isDraggingTree || !treeStartRef.current) return;
+    const dx = e.clientX - treeStartRef.current.x;
+    const dy = e.clientY - treeStartRef.current.y;
+    const dist = Math.hypot(dx, dy);
+
+    setIsDraggingTree(false);
+    treeStartRef.current = null;
+    setTreeOffset({ x: 0, y: 0 });
+
+    if (dist >= TREE_DRAG_THRESHOLD) {
+      confetti({
+        particleCount: 110,
+        spread: 85,
+        origin: { y: 0.6 },
+        colors: ['#C82828', '#2B6E44', '#E5A93C', '#FFFDF9'],
+      });
+      setTreeEggOpen(true);
+    }
+  };
+
+  const handleClaimTreeEgg = () => {
+    if (!previewMode) {
+      try {
+        localStorage.setItem(TREE_EGG_STORAGE_KEY, 'true');
+      } catch {
+        // Ignorar si localStorage no está disponible
+      }
+    }
+    setTreeEggOpen(false);
+    setTreeOffset({ x: 0, y: 0 });
+  };
+
   return (
-    <div className="relative min-h-screen pb-14">
+    <div className="relative min-h-screen">
       <Snowfall />
 
       <div className="relative z-10">
@@ -156,9 +220,29 @@ export const HomeCalendar: React.FC = () => {
             <div className="inline-flex items-center gap-2 bg-surface border border-burgundy/20 rounded-full px-5 py-2 shadow-sm text-xs sm:text-sm font-bold text-burgundy/80">
               <span>❄️</span>
               <span>Hecho con mucho amor para esta Navidad · Hora de Argentina</span>
-              <span>🎄</span>
+              <span
+                onPointerDown={handleTreePointerDown}
+                onPointerMove={handleTreePointerMove}
+                onPointerUp={handleTreePointerUp}
+                onPointerCancel={handleTreePointerUp}
+                style={{
+                  touchAction: 'none',
+                  display: 'inline-block',
+                  transform: `translate3d(${treeOffset.x}px, ${treeOffset.y}px, 0)`,
+                  transition: isDraggingTree
+                    ? 'none'
+                    : 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                  position: 'relative',
+                  zIndex: isDraggingTree ? 60 : 'auto',
+                  userSelect: 'none',
+                }}
+              >
+                🎄
+              </span>
             </div>
           </footer>
+
+          <SleepingSnoopyEasterEgg />
         </main>
       </div>
 
@@ -171,6 +255,14 @@ export const HomeCalendar: React.FC = () => {
       <LockedToast day={lockedToastDay} onClose={() => setLockedToastDay(null)} />
 
       <EasterEggModal day={easterEggDay} onClose={() => setEasterEggDay(null)} />
+
+      <TreeEasterEggModal
+        isOpen={treeEggOpen}
+        onClaim={handleClaimTreeEgg}
+        onClose={() => setTreeEggOpen(false)}
+      />
+
+      <SnowTriggerButton />
     </div>
   );
 };

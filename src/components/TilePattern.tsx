@@ -111,6 +111,7 @@ export const TilePattern: React.FC<TilePatternProps> = ({ day }) => {
             </pattern>
           </defs>
           <rect width="200" height="200" fill="url(#tri-18)" />
+          <rect x="8" y="8" width="184" height="184" fill="none" stroke="#E5A93C" strokeWidth="4" />
         </svg>
       );
 

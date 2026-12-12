@@ -114,3 +114,108 @@
 .animate-easter-spin {
   animation: easter-spin-jump 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes snoopy-breathe {
+  0%, 100% { transform: scaleY(1) translateY(0px); }
+  50% { transform: scaleY(1.045) translateY(-2.5px); }
+}
+
+.animate-snoopy-breathe {
+  transform-origin: center bottom;
+  animation: snoopy-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes zzz-float {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 6px) scale(0.75) rotate(-8deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -36px) scale(1.18) rotate(8deg);
+  }
+}
+
+.animate-zzz {
+  animation: zzz-float 2.8s ease-out infinite;
+}
+
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.1); }
+  50% { opacity: 0.45; filter: brightness(0.8); }
+}
+
+.animate-bulb {
+  animation: bulb-twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes burst-fall {
+  0% {
+    transform: translateY(-8vh) translateX(0px) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(102vh) translateX(var(--drift, 24px)) rotate(320deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-burst-fall {
+  animation-name: burst-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes coal-throw {
+  0% {
+    transform: translate(38vw, 38vh) scale(0.35) rotate(0deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(12vw, -18vh) scale(1.15) rotate(260deg);
+    opacity: 1;
+  }
+  95% {
+    transform: translate(0px, 0px) scale(1.75) rotate(520deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0px, 0px) scale(2.1) rotate(560deg);
+    opacity: 0;
+  }
+}
+
+.animate-coal-throw {
+  animation: coal-throw 0.48s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes soot-splat {
+  0% {
+    transform: scale(0.3) rotate(-8deg);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.12) rotate(3deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.88;
+  }
+}
+
+.animate-soot-splat {
+  animation: soot-splat 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
