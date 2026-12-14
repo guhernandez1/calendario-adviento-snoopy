@@ -155,7 +155,7 @@ export const TimelineGame22: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
             <span className="inline-flex items-center gap-1.5 bg-burgundy text-goldBuckle text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Sorpresa del 22 de Diciembre</span>
+              <span>Sorpresa del 14 de Diciembre</span>
             </span>
             <span className="inline-flex items-center bg-goldBuckle text-burgundy border border-burgundy text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
               Nivel Intermedio

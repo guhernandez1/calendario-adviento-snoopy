@@ -11,6 +11,7 @@ export const App: React.FC = () => {
       <Routes>
         <Route path="/" element={<HomeCalendar />} />
         <Route path="/juego-19" element={<MiniGame19 />} />
+        <Route path="/historia-14" element={<TimelineGame22 />} />
         <Route path="/historia-22" element={<TimelineGame22 />} />
         <Route path="/vispera-23" element={<ChristmasEve23 />} />
         <Route path="*" element={<Navigate to="/" replace />} />

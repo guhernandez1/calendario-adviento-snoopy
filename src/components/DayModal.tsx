@@ -255,7 +255,7 @@ export const DayModal: React.FC<DayModalProps> = ({ dayItem, previewMode, onClos
               <div className="inline-flex items-center gap-1.5 bg-burgundy text-goldBuckle text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
                 <Gamepad2 className="w-3.5 h-3.5" />
                 <span>
-                  {dayItem.day === 22
+                  {dayItem.externalLink?.includes('/historia')
                     ? 'Línea de Tiempo · 5 Recuerdos'
                     : dayItem.day === 23
                       ? 'Víspera Navideña · Countdown & Runner'
