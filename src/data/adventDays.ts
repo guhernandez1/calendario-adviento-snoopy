@@ -14,6 +14,7 @@ export type DayContentType =
   | 'minigame-link'  // Día 19 (botón hacia /juego-19)
   | 'song-link'      // Día 21 (tarjeta reproductor + link canción)
   | 'love-letter'    // Día 17 (sobre interactivo con carta romántica)
+  | 'time-capsule'   // Día 20 (cápsula 2027 con Netlify Forms)
   | 'countdown';     // Día 23 (contador en vivo hacia Navidad)
 
 export interface AdventDay {
@@ -129,13 +130,11 @@ creo que alguien ya pasó por tu arbolito.`,
   },
   {
     day: 20,
-    title: 'Antojo nocturno de helado',
-    badgeLabel: 'Cupón Rico',
-    type: 'clue-gift',
-    stickerAsset: STICKERS.campana,
-    voucherLabel: 'VALE POR 1/4 DE HELADO A LA NOCHE · Elegís los sabores vos',
-    message:
-      'Porque diciembre en Argentina pide helado sí o sí. Esta noche se corta la semana con un buen cuarto de helado de tus gustos favoritos.',
+    title: 'Te toca expresarte y me toca escucharte 💌',
+    badgeLabel: 'Cápsula 2027',
+    type: 'time-capsule',
+    stickerAsset: STICKERS.abrazoWoodstock,
+    message: '',
   },
   {
     day: 21,
@@ -154,7 +153,7 @@ creo que alguien ya pasó por tu arbolito.`,
     type: 'clue-gift',
     stickerAsset: STICKERS.regaloSentado,
     mediaUrl: dia14Mono,
-    voucherLabel: 'PISTA: Cuando salga de rendir, paso por tu casa para darte un regalitooo. (hoy soy papa noel)',
+    voucherLabel: 'PISTA: En el transcurso del día paso por tu casa para llevarte un regalitooo. (hoy soy papa noel)',
     message:
       'Bueno eso, teneme paciencia que hoy tenes sorpresita',
   },

@@ -15,6 +15,7 @@ import { AdventDay } from '../data/adventDays';
 import { CountdownWidget } from './CountdownWidget';
 import { LoveLetterEnvelope } from './LoveLetterEnvelope';
 import { ScratchCard } from './ScratchCard';
+import { TimeCapsule20Modal } from './TimeCapsule20Modal';
 
 interface DayModalProps {
   dayItem: AdventDay | null;
@@ -335,6 +336,8 @@ export const DayModal: React.FC<DayModalProps> = ({ dayItem, previewMode, onClos
           {dayItem.type === 'love-letter' && (
             <LoveLetterEnvelope message={dayItem.message} />
           )}
+
+          {dayItem.type === 'time-capsule' && <TimeCapsule20Modal />}
 
           {dayItem.type === 'countdown' && <CountdownWidget />}
 
