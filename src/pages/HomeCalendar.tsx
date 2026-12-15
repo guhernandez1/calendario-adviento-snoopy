@@ -14,7 +14,7 @@ import { Snowfall } from '../components/Snowfall';
 
 const STORAGE_KEY = 'snoopy-advent-opened-days-2026';
 const TREE_EGG_STORAGE_KEY = 'snoopy-advent-tree-easter-egg-2026';
-const TREE_DRAG_THRESHOLD = 180;
+const TREE_PILL_PADDING_PX = 16;
 
 function loadOpenedDays(preview: boolean): number[] {
   if (preview) return [];
@@ -41,6 +41,7 @@ export const HomeCalendar: React.FC = () => {
   const [treeOffset, setTreeOffset] = useState({ x: 0, y: 0 });
   const [isDraggingTree, setIsDraggingTree] = useState(false);
   const treeStartRef = useRef<{ x: number; y: number } | null>(null);
+  const footerPillRef = useRef<HTMLDivElement | null>(null);
   const lockedClicksRef = useRef<Record<number, number>>({});
   const toastTimerRef = useRef<number | null>(null);
 
@@ -141,10 +142,10 @@ export const HomeCalendar: React.FC = () => {
     const dy = e.clientY - treeStartRef.current.y;
     const dist = Math.hypot(dx, dy);
 
-    // Pequeña vibración de resistencia entre 60px y 180px
-    if (dist > 60 && dist < TREE_DRAG_THRESHOLD) {
-      const jitterX = Math.sin(dist * 0.7) * 3.5;
-      const jitterY = Math.cos(dist * 0.7) * 3.5;
+    // Pequeña vibración de resistencia mientras lo saca de la pastilla
+    if (dist > 24 && dist < 90) {
+      const jitterX = Math.sin(dist * 0.7) * 3;
+      const jitterY = Math.cos(dist * 0.7) * 3;
       setTreeOffset({ x: dx + jitterX, y: dy + jitterY });
     } else {
       setTreeOffset({ x: dx, y: dy });
@@ -152,16 +153,20 @@ export const HomeCalendar: React.FC = () => {
   };
 
   const handleTreePointerUp = (e: React.PointerEvent<HTMLSpanElement>) => {
-    if (!isDraggingTree || !treeStartRef.current) return;
-    const dx = e.clientX - treeStartRef.current.x;
-    const dy = e.clientY - treeStartRef.current.y;
-    const dist = Math.hypot(dx, dy);
+    if (!isDraggingTree) return;
+    const pillRect = footerPillRef.current?.getBoundingClientRect();
+    const isOutsidePill = pillRect
+      ? e.clientX < pillRect.left - TREE_PILL_PADDING_PX ||
+        e.clientX > pillRect.right + TREE_PILL_PADDING_PX ||
+        e.clientY < pillRect.top - TREE_PILL_PADDING_PX ||
+        e.clientY > pillRect.bottom + TREE_PILL_PADDING_PX
+      : false;
 
     setIsDraggingTree(false);
     treeStartRef.current = null;
     setTreeOffset({ x: 0, y: 0 });
 
-    if (dist >= TREE_DRAG_THRESHOLD) {
+    if (isOutsidePill) {
       confetti({
         particleCount: 110,
         spread: 85,
@@ -217,7 +222,10 @@ export const HomeCalendar: React.FC = () => {
           </div>
 
           <footer className="mt-10 text-center">
-            <div className="inline-flex items-center gap-2 bg-surface border border-burgundy/20 rounded-full px-5 py-2 shadow-sm text-xs sm:text-sm font-bold text-burgundy/80">
+            <div
+              ref={footerPillRef}
+              className="inline-flex items-center gap-2 bg-surface border border-burgundy/20 rounded-full px-5 py-2 shadow-sm text-xs sm:text-sm font-bold text-burgundy/80"
+            >
               <span>❄️</span>
               <span>Hecho con mucho amor para esta Navidad · Hora de Argentina</span>
               <span
@@ -225,6 +233,7 @@ export const HomeCalendar: React.FC = () => {
                 onPointerMove={handleTreePointerMove}
                 onPointerUp={handleTreePointerUp}
                 onPointerCancel={handleTreePointerUp}
+                onLostPointerCapture={handleTreePointerUp}
                 style={{
                   touchAction: 'none',
                   display: 'inline-block',

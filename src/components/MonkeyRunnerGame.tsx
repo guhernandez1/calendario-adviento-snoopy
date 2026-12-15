@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { RotateCcw, Trophy } from 'lucide-react';
+import { Gift, RotateCcw, Trophy } from 'lucide-react';
 import { christmasAudio } from '../utils/christmasAudio';
+import { AcaiRewardModal } from './AcaiRewardModal';
 
 interface MonkeyRunnerGameProps {
   audioEnabled: boolean;
@@ -16,7 +17,18 @@ interface Obstacle {
   kind: ObstacleKind;
 }
 
+// Récord de Guille a superar para desbloquear el premio secreto del Açaí
+const RECORD_A_SUPERAR = 5085;
+const ACAI_UNLOCKED_KEY = 'acai_easter_egg_unlocked';
 const RECORD_STORAGE_KEY = 'monkey-runner-record-2026';
+
+function loadAcaiUnlocked(): boolean {
+  try {
+    return localStorage.getItem(ACAI_UNLOCKED_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
 const CANVAS_W = 600;
 const CANVAS_H = 240;
 const GROUND_Y = 196;
@@ -256,6 +268,11 @@ export const MonkeyRunnerGame: React.FC<MonkeyRunnerGameProps> = ({
   const [score, setScore] = useState(0);
   const [record, setRecord] = useState<number>(() => loadRecord());
   const [gameState, setGameState] = useState<'idle' | 'playing' | 'gameover'>('idle');
+  const [acaiUnlocked, setAcaiUnlocked] = useState<boolean>(() => loadAcaiUnlocked());
+  const [acaiModalOpen, setAcaiModalOpen] = useState(false);
+
+  const acaiUnlockedRef = useRef(acaiUnlocked);
+  acaiUnlockedRef.current = acaiUnlocked;
 
   const stateRef = useRef({
     status: 'idle' as 'idle' | 'playing' | 'gameover',
@@ -402,6 +419,10 @@ export const MonkeyRunnerGame: React.FC<MonkeyRunnerGameProps> = ({
                 if (best > prev) saveRecord(best);
                 return best;
               });
+
+              if (finalScore >= RECORD_A_SUPERAR && !acaiUnlockedRef.current) {
+                setAcaiModalOpen(true);
+              }
               break;
             }
           }
@@ -460,19 +481,42 @@ export const MonkeyRunnerGame: React.FC<MonkeyRunnerGameProps> = ({
     return () => window.cancelAnimationFrame(rafId);
   }, [score]);
 
+  const handleClaimAcai = () => {
+    try {
+      localStorage.setItem(ACAI_UNLOCKED_KEY, 'true');
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+    setAcaiUnlocked(true);
+    setAcaiModalOpen(false);
+  };
+
   return (
     <div className="w-full max-w-[600px] mx-auto">
       {/* Barra de puntaje */}
-      <div className="flex items-center justify-between gap-3 mb-2.5 px-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
         <div className="inline-flex items-center gap-2 bg-[#FFFDF9] border-2 border-[#1E1B18] rounded-xl px-3.5 py-1 shadow-[3px_3px_0px_#1E1B18] font-display font-bold text-sm sm:text-base text-[#1E1B18]">
           <span>PUNTOS:</span>
           <span className="text-[#C82828] tabular-nums">{score}</span>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 bg-[#E5A93C] border-2 border-[#1E1B18] rounded-xl px-3.5 py-1 shadow-[3px_3px_0px_#1E1B18] font-display font-bold text-sm sm:text-base text-[#1E1B18]">
-          <Trophy className="w-4 h-4" />
-          <span>RÉCORD:</span>
-          <span className="tabular-nums">{record}</span>
+        <div className="flex items-center gap-2">
+          {acaiUnlocked && (
+            <button
+              type="button"
+              onClick={() => setAcaiModalOpen(true)}
+              className="inline-flex items-center gap-1 bg-[#6B21A8] hover:bg-[#581C87] text-[#FFFDF9] border-2 border-[#1E1B18] rounded-xl px-2.5 py-1 shadow-[3px_3px_0px_#1E1B18] font-display font-bold text-xs sm:text-sm transition-all"
+            >
+              <Gift className="w-3.5 h-3.5" />
+              <span>Ver mi premio</span>
+            </button>
+          )}
+
+          <div className="inline-flex items-center gap-1.5 bg-[#E5A93C] border-2 border-[#1E1B18] rounded-xl px-3.5 py-1 shadow-[3px_3px_0px_#1E1B18] font-display font-bold text-sm sm:text-base text-[#1E1B18]">
+            <Trophy className="w-4 h-4" />
+            <span>RÉCORD:</span>
+            <span className="tabular-nums">{record}</span>
+          </div>
         </div>
       </div>
 
@@ -531,6 +575,14 @@ export const MonkeyRunnerGame: React.FC<MonkeyRunnerGameProps> = ({
       <p className="text-center text-xs font-bold text-[#1E1B18]/65 mt-2">
         Saltá los pinos, bastones y regalos · Tocá el juego o usá Espacio / ↑
       </p>
+
+      <AcaiRewardModal
+        isOpen={acaiModalOpen}
+        audioEnabled={audioEnabled}
+        alreadyUnlocked={acaiUnlocked}
+        onClaim={handleClaimAcai}
+        onClose={() => setAcaiModalOpen(false)}
+      />
     </div>
   );
 };
