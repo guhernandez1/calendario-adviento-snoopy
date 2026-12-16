@@ -39,9 +39,9 @@ const MONKEY_H = 48;
 function loadRecord(): number {
   try {
     const val = Number(localStorage.getItem(RECORD_STORAGE_KEY) || '0');
-    return Number.isFinite(val) && val > 0 ? val : 0;
+    return Number.isFinite(val) && val > RECORD_A_SUPERAR ? val : RECORD_A_SUPERAR;
   } catch {
-    return 0;
+    return RECORD_A_SUPERAR;
   }
 }
 
@@ -420,7 +420,7 @@ export const MonkeyRunnerGame: React.FC<MonkeyRunnerGameProps> = ({
                 return best;
               });
 
-              if (finalScore >= RECORD_A_SUPERAR && !acaiUnlockedRef.current) {
+              if (finalScore > RECORD_A_SUPERAR && !acaiUnlockedRef.current) {
                 setAcaiModalOpen(true);
               }
               break;
@@ -514,7 +514,7 @@ export const MonkeyRunnerGame: React.FC<MonkeyRunnerGameProps> = ({
 
           <div className="inline-flex items-center gap-1.5 bg-[#E5A93C] border-2 border-[#1E1B18] rounded-xl px-3.5 py-1 shadow-[3px_3px_0px_#1E1B18] font-display font-bold text-sm sm:text-base text-[#1E1B18]">
             <Trophy className="w-4 h-4" />
-            <span>RÉCORD:</span>
+            <span>Mi récord:</span>
             <span className="tabular-nums">{record}</span>
           </div>
         </div>
